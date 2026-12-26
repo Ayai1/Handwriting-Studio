@@ -1,0 +1,23 @@
+{
+  "name": "handwriting-studio-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "migrate:sqlite": "node src/cli.js migrate-sqlite",
+    "studio": "node src/cli.js"
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "4.10.0-release.1",
+    "express": "^4.21.2",
+    "mongodb": "^6.16.0",
+    "mongodb-memory-server-core": "^10.2.0",
+    "multer": "^2.0.2",
+    "pdfkit": "^0.17.2",
+    "sharp": "^0.34.3"
+  }
+}

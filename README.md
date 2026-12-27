@@ -64,6 +64,15 @@ For a built local app, run `npm run build`, then `npm start`, and open [http://1
 - Use exact saved word samples when available, then fall back to character samples
 - Import an existing SQLite database from `storage/studio.sqlite3` at first startup
 
+## Example artifacts
+
+The [demo assets guide](docs/demo-assets.md) explains the blank capture sheet and generated document example. The image below shows a single-line handwriting preview:
+
+![Generated handwriting preview](docs/assets/sentence-output.png)
+
+- [Blank three-line capture sheet (PDF)](docs/assets/handwriting-template-3-lines.pdf)
+- [Generated assignment example (PDF)](docs/assets/generated-assignment-demo.pdf)
+
 ## Command line
 
 Generate capture sheets or render a line from a saved profile:
@@ -76,13 +85,14 @@ node backend/src/cli.js render --profile-id 1 --text "the hand is on the page" -
 
 ## Local data and uploads
 
-User samples, generated documents, databases, temporary files, and build output are excluded by `.gitignore`. Keep personal handwriting samples and generated assignments out of source control. The app binds to localhost by default.
+User samples, generated documents, databases, temporary files, and build output are excluded by `.gitignore`. The blank capture sheet and examples under `docs/assets` are documentation artifacts; the generated assignment is a sanitized copy with identifying details removed. The app does not load these files. The app binds to localhost by default.
 
 ## Project structure
 
 ```text
 backend/       Express API, image processing, rendering, and tests
 frontend/      React interface and Vite configuration
+docs/          Usage notes and sample artifacts
 scripts/       Development launcher and smoke check
 storage/       Local profiles, samples, documents, and database files (ignored)
 output/        Local exports and examples (ignored)

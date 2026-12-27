@@ -2,13 +2,14 @@
 
 A local handwriting workspace for building sample profiles, importing capture sheets, and generating handwritten PNG previews and A4 PDFs.
 
-## Stack
+## MERN stack
 
-- React and Vite for the browser interface
-- Node.js and Express for the API
-- MongoDB for profiles and sample metadata
-- Sharp and OpenCV.js for image processing
-- PDFKit for PDF generation
+- **MongoDB** stores handwriting profiles, samples, and document details.
+- **Express** provides the API for profiles, rendering, and downloads.
+- **React** is the browser workspace for collecting samples and creating assignments.
+- **Node.js** runs the API and generation code.
+
+Vite builds the interface. Sharp, OpenCV.js, and PDFKit support image and PDF output.
 
 ## Requirements
 
@@ -64,14 +65,27 @@ For a built local app, run `npm run build`, then `npm start`, and open [http://1
 - Use exact saved word samples when available, then fall back to character samples
 - Import an existing SQLite database from `storage/studio.sqlite3` at first startup
 
-## Example artifacts
+## Use and test generation
 
-The [demo assets guide](docs/demo-assets.md) explains the blank capture sheet and generated document example. The image below shows a single-line handwriting preview:
+1. Open **Character Upload** and create or select a profile.
+2. Add at least one usable sample for each character you plan to render. For a paper sheet, choose **Import printed sheets**, download the A4 template, fill it in, photograph each page separately, and import all three photos together. Keep the four corner markers visible.
+3. Open **Assignment Editor**, enter a title and text, and select the profile.
+4. Click **Preview PNG** to check the line. Click **Download PNG** beneath the preview to save it.
+5. Click **Generate A4 PDF**. After it renders, click **Download PDF**. You can reopen saved PDFs from **Documents**.
 
-![Generated handwriting preview](docs/assets/sentence-output.png)
+For a quick render, try `the hand is on the page` after saving samples for its 11 distinct lowercase letters. The app reports missing characters instead of drawing a substitute.
 
-- [Blank three-line capture sheet (PDF)](docs/assets/handwriting-template-3-lines.pdf)
-- [Generated assignment example (PDF)](docs/assets/generated-assignment-demo.pdf)
+To check the project from the repository root, run `npm test`, `npm run build`, and `npm run smoke`.
+
+## Template and output examples
+
+The files are in [`examples/`](examples/). See the [demo assets guide](docs/demo-assets.md) for details. Open the full [blank capture sheet](examples/handwriting-template-3-lines.pdf) or [generated assignment PDF](examples/generated-assignment-demo.pdf).
+
+[![Blank capture sheet preview, page 1 of 3](examples/handwriting-template-preview.png)](examples/handwriting-template-3-lines.pdf)
+
+[![Single-line handwriting preview](examples/sentence-output.png)](examples/sentence-output.png)
+
+[![Generated assignment excerpt](examples/assignment-output-excerpt.png)](examples/generated-assignment-demo.pdf)
 
 ## Command line
 
@@ -85,7 +99,7 @@ node backend/src/cli.js render --profile-id 1 --text "the hand is on the page" -
 
 ## Local data and uploads
 
-User samples, generated documents, databases, temporary files, and build output are excluded by `.gitignore`. The blank capture sheet and examples under `docs/assets` are documentation artifacts; the generated assignment is a sanitized copy with identifying details removed. The app does not load these files. The app binds to localhost by default.
+User samples, generated documents, databases, temporary files, and build output are excluded by `.gitignore`. The blank capture sheet and sanitized examples under `examples/` are for documentation; the app does not load them. The app binds to localhost by default.
 
 ## Project structure
 
@@ -93,6 +107,7 @@ User samples, generated documents, databases, temporary files, and build output 
 backend/       Express API, image processing, rendering, and tests
 frontend/      React interface and Vite configuration
 docs/          Usage notes and sample artifacts
+examples/      Blank capture sheet and generated output previews
 scripts/       Development launcher and smoke check
 storage/       Local profiles, samples, documents, and database files (ignored)
 output/        Local exports and examples (ignored)
